@@ -1,0 +1,10 @@
+import cv2
+import numpy as np
+
+image = cv2.imread('/sus.jpg', cv2.IMREAD_GRAYSCALE)
+
+blurred_image = cv2.GaussianBlur(image, (5, 5), 0)
+
+edges = cv2.Canny(blurred_image, 100, 200)
+
+cv2.imwrite('sus_updated.jpg', edges)
